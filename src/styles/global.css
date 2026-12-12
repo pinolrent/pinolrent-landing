@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* Tokens de PinolRent. Los mismos del prototipo anterior: blanco + un azul,
+   tres grises, una banda oscura. El color de la página es el logotipo. */
+@theme {
+  --color-blanco: #ffffff;
+  --color-tinta: #10161c;
+  --color-cuerpo: #3b4754;
+  --color-apagado: #6b7480;
+  --color-linea: #e5e8ec;
+  --color-tinte: #f6f8fa;
+  --color-azul: #004d91;
+  --color-azul-hondo: #003d77;
+  --color-azul-tenue: #f4f8fc;
+  --color-noche: #0e1317;
+  --color-noche-linea: #232b33;
+  --color-noche-apagado: #9dabb8;
+
+  --font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-numeros: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-blanco font-sans text-tinta antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  /* La barra pegada no debe tapar el título al saltar a un anclaje. */
+  [id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  ::selection {
+    background: #d7e5f4;
+    color: var(--color-tinta);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-azul);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* El campo de fecha nativo no hereda la fuente de los números. */
+  input[type="date"] {
+    font-family: var(--font-numeros);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Ancho de contenido: 1120px con 24px de margen (16px en móvil). */
+  .lienzo {
+    width: min(100% - 3rem, 1120px);
+    margin-inline: auto;
+  }
+
+  @media (max-width: 600px) {
+    .lienzo {
+      width: min(100% - 2rem, 1120px);
+    }
+  }
+
+  .boton {
+    @apply inline-flex items-center justify-center rounded-[10px] border border-azul bg-azul
+      px-[1.35rem] py-[0.6rem] text-base font-semibold whitespace-nowrap text-blanco no-underline
+      transition-colors duration-150 ease-out;
+    min-height: 2.9rem;
+  }
+
+  @media (hover: hover) {
+    .boton:hover {
+      @apply border-azul-hondo bg-azul-hondo;
+    }
+  }
+
+  .boton--chico {
+    @apply px-[0.95rem] py-[0.35rem] text-[0.9375rem];
+    min-height: 2.4rem;
+  }
+
+  .boton--claro {
+    @apply border-blanco bg-blanco text-noche;
+    min-height: 3.1rem;
+    padding-inline: 1.6rem;
+  }
+
+  @media (hover: hover) {
+    .boton--claro:hover {
+      @apply border-[#e8ecf0] bg-[#e8ecf0];
+    }
+  }
+
+  .enlace {
+    @apply border-b border-[#cfd6dd] pb-px text-base font-medium text-cuerpo no-underline
+      transition-colors duration-150 ease-out;
+  }
+
+  @media (hover: hover) {
+    .enlace:hover {
+      @apply border-azul text-azul;
+    }
+  }
+
+  /* Saltar al contenido: invisible hasta que llega el foco. */
+  .salto {
+    @apply absolute top-0 left-[-9999px] z-10 bg-azul px-[1.1rem] py-[0.7rem] font-semibold
+      text-blanco no-underline;
+  }
+
+  .salto:focus {
+    left: 1rem;
+    top: 1rem;
+  }
+
+  /* Sombra de la barra solo cuando la página ya se movió. */
+  .barra--pegada {
+    box-shadow: 0 8px 20px -18px rgba(16, 22, 28, 0.5);
+  }
+
+  /* Un solo gesto de entrada, y solo si el sistema lo permite. */
+  @media (prefers-reduced-motion: no-preference) {
+    .entra {
+      animation: aparece 520ms cubic-bezier(0.22, 0.7, 0.25, 1) both;
+    }
+
+    .entra-lento {
+      animation: aparece 560ms 60ms cubic-bezier(0.22, 0.7, 0.25, 1) both;
+    }
+  }
+
+  .espera {
+    animation: pulso 380ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .espera {
+      animation: none;
+    }
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulso {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}

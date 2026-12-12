@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Portada from "../components/Portada.astro";
+import Pasos from "../components/Pasos.astro";
+import Limites from "../components/Limites.astro";
+import Cuadra from "../components/Cuadra.astro";
+import Descarga from "../components/Descarga.astro";
+import Pie from "../components/Pie.astro";
+---
+
+<Base>
+  <Header />
+  <main id="contenido">
+    <div class="lienzo">
+      <Portada />
+    </div>
+    <Pasos />
+    <Limites />
+    <Cuadra />
+    <Descarga />
+  </main>
+  <Pie />
+</Base>

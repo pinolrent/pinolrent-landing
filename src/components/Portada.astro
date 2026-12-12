@@ -1,0 +1,34 @@
+---
+import Calculadora from "./Calculadora.astro";
+---
+
+<section
+  id="inicio"
+  class="grid grid-cols-[1fr_0.94fr] items-center gap-[clamp(2.5rem,5vw,4.5rem)] pt-[clamp(3rem,6vw,5rem)] pb-[clamp(1.5rem,3.5vw,2.5rem)] max-[940px]:grid-cols-1 max-[940px]:justify-items-center max-[940px]:gap-10"
+>
+  <div class="entra w-full max-[940px]:max-w-[32rem]">
+    <h1
+      class="max-w-[15ch] text-[clamp(2.35rem,1.4rem+3.1vw,3.65rem)] leading-[1.06] tracking-[-0.03em]"
+    >
+      Alquila el carro que ya está en tu cuadra.
+    </h1>
+    <p
+      class="mt-[1.4rem] max-w-[40ch] text-[1.0938rem] text-cuerpo max-[940px]:max-w-[44ch]"
+    >
+      PinolRent junta a quien tiene un carro parado con quien necesita uno por
+      días. El dueño decide si te lo renta y tú pagas el total que calcula la
+      app.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-[1.6rem]">
+      <a class="boton" href="#descargar">Descargar para Android</a>
+      <a class="enlace" href="#como-funciona">Ver los pasos</a>
+    </div>
+    <p class="mt-4 text-[0.9375rem] text-[#5f6875]">
+      Gratis. Se instala con el archivo APK, sin pasar por Play.
+    </p>
+  </div>
+
+  <div class="entra-lento w-full max-[940px]:flex max-[940px]:justify-center">
+    <Calculadora />
+  </div>
+</section>

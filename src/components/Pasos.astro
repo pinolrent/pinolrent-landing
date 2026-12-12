@@ -1,0 +1,91 @@
+---
+const columnas = [
+  {
+    id: undefined,
+    titulo: "Si necesitas un carro",
+    pasos: [
+      [
+        "Buscas por fechas.",
+        "El catálogo muestra los carros libres esos días, con su precio por día y sus fotos.",
+      ],
+      [
+        "Mandas la solicitud.",
+        "Te llega al dueño con tu número de teléfono, y él la acepta o la rechaza.",
+      ],
+      [
+        "Subes el comprobante.",
+        "Pagas como acordaron y subes la foto del comprobante desde la app.",
+      ],
+      [
+        "Queda confirmada.",
+        "Un administrador revisa el pago y la reserva pasa a confirmada. Ahí recoges el carro.",
+      ],
+    ],
+  },
+  {
+    id: "duenos",
+    titulo: "Si tienes un carro parado",
+    pasos: [
+      [
+        "Publicas el carro.",
+        "Nombre, una foto y el precio por día. Publicar no te cuesta nada.",
+      ],
+      [
+        "Decides cada solicitud.",
+        "El aviso llega dentro de la app y ahí mismo aceptas o rechazas.",
+      ],
+      [
+        "Entregas las llaves.",
+        "Cuando el pago queda validado, recibes el subtotal menos el 7% de deducción por servicio.",
+      ],
+    ],
+  },
+];
+---
+
+<section id="como-funciona" class="py-[6.5rem] max-md:py-16">
+  <div class="lienzo">
+    <div
+      class="grid grid-cols-[1fr_0.8fr] items-end gap-10 border-b border-linea pb-[2.4rem] max-[820px]:grid-cols-1 max-[820px]:items-start max-[820px]:gap-[0.9rem]"
+    >
+      <h2
+        class="text-[clamp(1.7rem,1.2rem+1.6vw,2.4rem)] leading-[1.15]"
+      >
+        Dos formas de usar la misma app
+      </h2>
+      <p class="max-w-[34ch] text-base text-apagado">
+        Si necesitas un carro o si tienes uno parado, el camino es corto y se ve
+        igual desde las dos orillas.
+      </p>
+    </div>
+
+    <div
+      class="mt-[2.4rem] grid grid-cols-2 gap-[clamp(2rem,5vw,4.5rem)] max-[820px]:grid-cols-1 max-[820px]:gap-[2.6rem]"
+    >
+      {
+        columnas.map((columna) => (
+          <div id={columna.id}>
+            <h3 class="mb-[1.2rem] text-[1.0625rem] tracking-[-0.01em]">
+              {columna.titulo}
+            </h3>
+            <ol class="grid list-none gap-[1.25rem] p-0">
+              {columna.pasos.map(([titulo, texto], i) => (
+                <li class="grid grid-cols-[1.35rem_1fr] items-baseline gap-[0.85rem]">
+                  <span class="font-numeros text-[0.875rem] font-medium text-apagado tabular-nums">
+                    {i + 1}
+                  </span>
+                  <span class="text-[0.9688rem] leading-[1.6] text-cuerpo">
+                    <b class="mb-[0.1rem] block font-semibold text-tinta">
+                      {titulo}
+                    </b>
+                    {texto}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

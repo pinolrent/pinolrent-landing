@@ -1,0 +1,55 @@
+---
+const enlaces = [
+  { href: '#como-funciona', texto: 'Cómo funciona' },
+  { href: '#duenos', texto: 'Para dueños' },
+]
+---
+
+<header
+  class="sticky top-0 z-20 border-b border-linea bg-white/90 backdrop-blur-[10px] backdrop-saturate-150"
+  data-barra
+>
+  <div class="lienzo flex items-center justify-between gap-8 py-[0.85rem]">
+    <a href="#inicio" class="inline-flex items-center gap-[0.6rem] no-underline">
+      <img
+        src="/assets/marca/marca-128.png"
+        width="38"
+        height="38"
+        alt=""
+        class="size-[38px] rounded-[10px]"
+      />
+      <span class="text-[1.1875rem] font-semibold tracking-[-0.015em]">
+        PinolRent
+      </span>
+    </a>
+
+    <nav
+      class="flex items-center gap-[1.9rem] text-[0.9375rem] max-[720px]:gap-4"
+      aria-label="Principal"
+    >
+      {
+        enlaces.map((enlace) => (
+          <a
+            href={enlace.href}
+            class="hidden text-apagado no-underline transition-colors duration-150 ease-out hover:text-tinta max-[720px]:hidden min-[721px]:inline"
+          >
+            {enlace.texto}
+          </a>
+        ))
+      }
+      <a class="boton boton--chico" href="#descargar">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // La barra gana una sombra suave cuando la página ya se movió, para que se
+  // lea como una capa y no como una raya más del contenido.
+  const barra = document.querySelector<HTMLElement>("[data-barra]");
+  if (barra) {
+    const sombra = () =>
+      barra.classList.toggle("barra--pegada", window.scrollY > 4);
+    window.addEventListener("scroll", sombra, { passive: true });
+    sombra();
+  }
+</script>

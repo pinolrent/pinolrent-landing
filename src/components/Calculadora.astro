@@ -1,0 +1,234 @@
+---
+import { coches } from "../data/coches";
+import {
+  cuenta,
+  diasEntre,
+  formatoUSD,
+  isoHoy,
+  sumarDias,
+} from "../lib/precios";
+
+// Valores de la primera pintura (SSR). El script del cliente los pone al día
+// si el build es viejo.
+const hoy = isoHoy();
+const desdeInicial = hoy;
+const hastaInicial = sumarDias(hoy, 2);
+const diasIniciales = diasEntre(desdeInicial, hastaInicial) + 1;
+const elegido = coches[0];
+const inicial = cuenta(elegido.precioDia, diasIniciales);
+
+const filaRadio =
+  "flex cursor-pointer items-center gap-[0.8rem] rounded-lg px-[0.35rem] py-[0.62rem] transition-colors duration-150 ease-out hover:bg-tinte has-[input:checked]:bg-azul-tenue has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-1 has-[input:focus-visible]:outline-azul";
+
+const campoFecha =
+  "w-full rounded-lg border border-[#d9dfe5] bg-blanco px-[0.55rem] py-[0.3rem] text-base text-tinta focus:border-azul aria-[invalid=true]:border-[#b42323]";
+
+const filaCuenta =
+  "flex items-baseline justify-between gap-4 py-[0.22rem]";
+---
+
+<aside
+  class="border border-linea rounded-[14px] bg-blanco shadow-[0_1px_2px_rgba(16,22,28,0.04)] max-[940px]:max-w-[32rem] max-[940px]:w-full"
+  aria-labelledby="tablero-titulo"
+>
+  <div
+    class="flex items-baseline justify-between gap-4 border-b border-linea px-[1.4rem] py-[1.15rem]"
+  >
+    <p
+      id="tablero-titulo"
+      class="text-[1.0625rem] font-semibold tracking-[-0.01em]"
+    >
+      Calcula tu renta
+    </p>
+    <p class="text-[0.9375rem] text-apagado">Managua, Nicaragua</p>
+  </div>
+
+  <fieldset class="m-0 min-w-0 border-0 px-[1.05rem] pt-4 pb-2">
+    <legend
+      class="ml-[0.05rem] px-[0.35rem] text-[0.875rem] font-medium text-apagado"
+    >
+      Elige un carro
+    </legend>
+
+    {
+      coches.map((coche, i) => (
+        <label class={filaRadio}>
+          <input
+            type="radio"
+            name="carro"
+            value={coche.precioDia}
+            checked={i === 0}
+            class="size-4 shrink-0 cursor-pointer appearance-none rounded-full border-[1.5px] border-[#b3bcc6] transition-[border-color,border-width] duration-150 ease-out checked:border-[5px] checked:border-azul focus-visible:outline-none"
+          />
+          <span class="flex-1 text-[0.9688rem] leading-[1.35]">
+            {coche.nombre}
+          </span>
+          <span class="font-numeros text-[0.9375rem] whitespace-nowrap text-apagado tabular-nums">
+            <b class="text-[1.1875rem] font-semibold text-tinta">
+              {formatoUSD(coche.precioDia)}
+            </b>{" "}
+            / día
+          </span>
+        </label>
+      ))
+    }
+  </fieldset>
+
+  <div
+    class="grid grid-cols-2 gap-[0.7rem] border-t border-linea px-[1.4rem] pt-[0.9rem]"
+  >
+    <div>
+      <label
+        for="desde"
+        class="mb-[0.3rem] block text-[0.8125rem] font-medium text-apagado"
+        >Desde</label
+      >
+      <input
+        id="desde"
+        type="date"
+        required
+        value={desdeInicial}
+        min={hoy}
+        class={campoFecha}
+      />
+    </div>
+    <div>
+      <label
+        for="hasta"
+        class="mb-[0.3rem] block text-[0.8125rem] font-medium text-apagado"
+        >Hasta</label
+      >
+      <input
+        id="hasta"
+        type="date"
+        required
+        value={hastaInicial}
+        min={hoy}
+        class={campoFecha}
+      />
+    </div>
+  </div>
+
+  <p
+    id="error-fechas"
+    role="alert"
+    class="mx-[1.4rem] mt-[0.55rem] min-h-[1.15em] text-[0.8125rem] text-[#a31616]"
+  >
+  </p>
+
+  <dl
+    class="mt-2 border-t border-linea px-[1.4rem] pt-[0.9rem] text-[0.9375rem]"
+    aria-live="polite"
+  >
+    <div class={filaCuenta}>
+      <dt id="linea-dias" class="text-apagado">
+        {`${diasIniciales} días × ${formatoUSD(elegido.precioDia)}`}
+      </dt>
+      <dd id="subtotal" class="m-0 font-numeros font-medium tabular-nums">
+        {formatoUSD(inicial.base)}
+      </dd>
+    </div>
+    <div class={filaCuenta}>
+      <dt class="text-apagado">Cargo por servicio (7%)</dt>
+      <dd id="cargo" class="m-0 font-numeros font-medium tabular-nums">
+        {formatoUSD(inicial.servicio)}
+      </dd>
+    </div>
+    <div
+      class="mt-2 flex items-baseline justify-between gap-4 border-t border-linea pt-[0.7rem] pb-[0.22rem]"
+    >
+      <dt class="font-medium text-tinta">Total a pagar</dt>
+      <dd
+        id="total"
+        class="m-0 font-numeros text-[1.7rem] font-semibold tracking-[-0.005em] tabular-nums"
+      >
+        {formatoUSD(inicial.total)}
+      </dd>
+    </div>
+  </dl>
+
+  <p class="px-[1.4rem] pt-[0.85rem] pb-[1.25rem] text-[0.8125rem] leading-[1.6] text-[#5f6875]">
+    Carros y precios de ejemplo. El total cuenta el día de entrega y el de
+    devolución, e incluye el cargo por servicio. El dueño acepta antes de que
+    pagues.
+  </p>
+</aside>
+
+<script>
+  import { coches } from "../data/coches";
+  import {
+    cuenta,
+    diasEntre,
+    formatoUSD,
+    isoHoy,
+    revisarRango,
+    sumarDias,
+  } from "../lib/precios";
+
+  const desde = document.querySelector<HTMLInputElement>("#desde");
+  const hasta = document.querySelector<HTMLInputElement>("#hasta");
+  const errorFechas = document.querySelector<HTMLParagraphElement>(
+    "#error-fechas"
+  );
+  const lineaDias = document.querySelector<HTMLElement>("#linea-dias");
+  const subtotal = document.querySelector<HTMLElement>("#subtotal");
+  const cargo = document.querySelector<HTMLElement>("#cargo");
+  const total = document.querySelector<HTMLElement>("#total");
+  const radios = [
+    ...document.querySelectorAll<HTMLInputElement>('input[name="carro"]'),
+  ];
+
+  if (desde && hasta && errorFechas && lineaDias && subtotal && cargo && total) {
+    // Los campos no dependen del build: si el HTML quedó viejo, se corrige.
+    const hoy = isoHoy();
+    desde.min = hoy;
+    if (desde.value < hoy) {
+      desde.value = hoy;
+      hasta.value = sumarDias(hoy, 2);
+    }
+
+    const pintar = () => {
+      const inicio = desde.value;
+      const fin = hasta.value;
+      const elegido = radios.find((r) => r.checked) ?? radios[0];
+      const precioDia = Number(elegido?.value ?? coches[0].precioDia);
+
+      desde.removeAttribute("aria-invalid");
+      hasta.removeAttribute("aria-invalid");
+
+      // El selector de "Hasta" no deja elegir un día anterior al de entrega.
+      if (inicio) hasta.min = inicio;
+
+      const problema = revisarRango(inicio, fin, hoy);
+      if (problema) {
+        const campo = problema.campo === "desde" ? desde : hasta;
+        campo.setAttribute("aria-invalid", "true");
+        errorFechas.textContent = problema.mensaje;
+      } else {
+        errorFechas.textContent = "";
+      }
+
+      // Un rango inválido no borra la última cuenta buena: se queda en pantalla
+      // con el mensaje al lado, igual que en la app.
+      if (problema || !inicio || !fin) return;
+
+      const dias = diasEntre(inicio, fin) + 1;
+      const calculo = cuenta(precioDia, dias);
+
+      lineaDias.textContent = `${dias} ${dias === 1 ? "día" : "días"} × ${formatoUSD(precioDia)}`;
+      subtotal.textContent = formatoUSD(calculo.base);
+      cargo.textContent = formatoUSD(calculo.servicio);
+      total.textContent = formatoUSD(calculo.total);
+
+      total.classList.remove("espera");
+      void total.offsetWidth;
+      total.classList.add("espera");
+    };
+
+    desde.addEventListener("change", pintar);
+    hasta.addEventListener("change", pintar);
+    radios.forEach((radio) => radio.addEventListener("change", pintar));
+
+    pintar();
+  }
+</script>

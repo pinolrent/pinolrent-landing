@@ -1,0 +1,42 @@
+---
+const limites = [
+  [
+    "El pago lo revisa una persona.",
+    "El comprobante lo aprueba un administrador a mano, así que la confirmación no es instantánea. Si el pago no aparece, la reserva sigue aceptada y puedes subir otro comprobante.",
+  ],
+  [
+    "El dueño puede decir que no.",
+    "Una solicitud no es una reserva. Si no la acepta, no pagas nada y no pasa nada.",
+  ],
+  [
+    "Los avisos viven dentro de la app.",
+    "No mandamos correos ni notificaciones push. Abres la app y ahí están los avisos de tus reservas.",
+  ],
+  [
+    "Por ahora solo Android.",
+    "No hay versión para iPhone. El día que exista, va a estar en esta misma página.",
+  ],
+];
+---
+
+<section class="bg-tinte py-[6.5rem] max-md:py-16">
+  <div
+    class="lienzo grid grid-cols-[0.85fr_1.15fr] items-start gap-[clamp(2rem,5vw,4.5rem)] max-[820px]:grid-cols-1 max-[820px]:gap-[1.8rem]"
+  >
+    <h2
+      class="max-w-[15ch] text-[clamp(1.7rem,1.2rem+1.6vw,2.35rem)] leading-[1.15]"
+    >
+      Cómo funciona de verdad
+    </h2>
+    <ul class="list-none p-0">
+      {
+        limites.map(([titulo, texto]) => (
+          <li class="border-t border-[#e0e5ea] py-[1.05rem] text-[0.9688rem] leading-[1.65] text-cuerpo last:border-b">
+            <b class="mb-[0.15rem] block font-semibold text-tinta">{titulo}</b>
+            {texto}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

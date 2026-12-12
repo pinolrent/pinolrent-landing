@@ -1,0 +1,45 @@
+---
+const instrucciones = [
+  "Descargas el archivo .apk en el teléfono.",
+  "Aceptas el permiso de instalar apps de esa fuente. Android lo pide una sola vez.",
+  "Te registras con tu correo. Si vas a rentar tu carro, agregas tu WhatsApp: por ahí te contactan.",
+];
+---
+
+<section id="descargar" class="bg-noche pt-[6.5rem] pb-[7.5rem] text-[#e8ecf0] max-md:pt-16 max-md:pb-[4.5rem]">
+  <div
+    class="lienzo grid grid-cols-[1.05fr_0.95fr] items-start gap-[clamp(2.5rem,6vw,5rem)] max-[820px]:grid-cols-1 max-[820px]:gap-10"
+  >
+    <div>
+      <h2
+        class="max-w-[18ch] text-[clamp(1.8rem,1.3rem+2.1vw,2.7rem)] leading-[1.12] text-blanco"
+      >
+        Descarga el APK y publica tu primer carro esta semana.
+      </h2>
+      <p class="mt-[1.1rem] max-w-[38ch] text-base text-[#b6c0ca]">
+        No hace falta cuenta de Play Store: bajas el archivo, lo abres en el
+        teléfono y listo.
+      </p>
+      <div class="mt-[1.9rem]">
+        <a class="boton boton--claro" href="#descargar">Descargar el APK</a>
+        <p class="mt-[0.85rem] text-[0.8125rem] text-[#a8b4c1]">
+          Versión 1.1.2, para Android. El enlace es un marcador en este
+          prototipo.
+        </p>
+      </div>
+    </div>
+
+    <ol class="mt-[0.2rem] grid list-none p-0">
+      {
+        instrucciones.map((texto, i) => (
+          <li class="grid grid-cols-[1.35rem_1fr] gap-[0.85rem] border-t border-noche-linea py-[0.95rem] text-[0.9375rem] leading-[1.6] text-[#b6c0ca] last:border-b">
+            <span class="font-numeros text-[0.875rem] font-medium text-noche-apagado tabular-nums">
+              {i + 1}
+            </span>
+            <span>{texto}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
