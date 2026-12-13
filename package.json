@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "sync:descarga": "node scripts/sync-release.mjs",
+    "prebuild": "node scripts/sync-release.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check"

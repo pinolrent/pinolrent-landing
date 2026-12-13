@@ -1,13 +1,15 @@
 ---
-// El APK vive en un GitHub Release del propio repo: Cloudflare Pages rechaza
-// archivos de más de 25 MiB y este pesa 94 MB.
-const apk = "https://github.com/pinolrent/pinolrent-landing/releases/download/v1.1.2/pinolrent-1.1.2.apk";
+import { descarga } from '../data/descarga'
 
+// El bloque de descarga sale del ultimo Release de pinolrent/pinolrent-app:
+// scripts/sync-release.mjs reescribe src/data/descarga.ts antes de cada build
+// (Cloudflare Pages rechaza archivos de mas de 25 MiB, por eso el binario vive
+// en el Release y no en este repo).
 const instrucciones = [
   "Descargas el archivo .apk en el teléfono.",
   "Aceptas el permiso de instalar apps de esa fuente. Android lo pide una sola vez.",
   "Te registras con tu correo. Si vas a rentar tu carro, agregas tu WhatsApp: por ahí te contactan.",
-];
+]
 ---
 
 <section id="descargar" class="bg-noche pt-[6.5rem] pb-[7.5rem] text-[#e8ecf0] max-md:pt-16 max-md:pb-[4.5rem]">
@@ -25,11 +27,27 @@ const instrucciones = [
         teléfono y listo.
       </p>
       <div class="mt-[1.9rem]">
-        <a class="boton boton--claro" href={apk}>Descargar el APK</a>
+        <a class="boton boton--claro" href={descarga.apk.url}>Descargar el APK</a>
         <p class="mt-[0.85rem] text-[0.8125rem] text-[#a8b4c1]">
-          Versión 1.1.2, para Android. Pesa 94 MB: trae las librerías de todas
-          las arquitecturas para que corra en cualquier teléfono.
+          Versión {descarga.version}, para Android. Pesa {descarga.apk.mb} MB.
         </p>
+        {
+          descarga.ipa && (
+            <p class="mt-[1.5rem] border-t border-noche-linea pt-[1.35rem] text-[0.9375rem] leading-[1.6] text-[#b6c0ca]">
+              <a
+                class="font-medium text-blanco underline decoration-[#4a5561] underline-offset-4 transition-colors duration-150 ease-out hover:decoration-blanco"
+                href={descarga.ipa.url}
+              >
+                Descargar el .ipa de iPhone
+              </a>
+              <span class="mt-[0.35rem] block text-[0.8125rem] text-[#a8b4c1]">
+                Versión {descarga.version}, {descarga.ipa.mb} MB. Sale sin firmar:
+                se instala con Sideloadly y una cuenta de Apple. No está en el App
+                Store.
+              </span>
+            </p>
+          )
+        }
       </div>
     </div>
 

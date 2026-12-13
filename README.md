@@ -22,6 +22,7 @@ src/
   pages/index.astro      la página completa
   components/            una sección por archivo (Portada, Pasos, Limites, ...)
   lib/precios.ts         cuenta del tablero: días inclusivos, 7% de servicio, formato US$
+  data/descarga.ts       version, enlaces y tamanos del ultimo Release (generado)
   data/coches.ts         los tres carros de ejemplo
   styles/global.css      tokens (@theme), base y componentes reutilizables
 public/assets/           foto, favicon y logotipo
@@ -33,12 +34,16 @@ public/assets/           foto, favicon y logotipo
 
 Real, copiado de la app: el flujo de reserva (`pendiente → aceptada →
 confirmada`), el 7% de cargo al comprador y de deducción al dueño, los días
-inclusivos, el tope de 30 días, el formato `US$1.234,56`, la versión `1.1.2` y
-que solo hay Android.
+inclusivos, el tope de 30 días, el formato `US$1.234,56` y las plataformas: APK
+de Android e `.ipa` de iPhone sin firmar (se firma con Sideloadly, no está en el
+App Store).
 
-De mentira: los tres carros y sus precios son de ejemplo, y el botón de descarga
-todavía no apunta a ningún archivo. Falta conectar el `href` al build real de
-GitHub Releases y revisar la versión contra `pinolrent-app/app.json`.
+De mentira: los tres carros y sus precios son de ejemplo.
+
+La versión, los enlaces y los tamaños del bloque de descarga no se escriben a
+mano: `scripts/sync-release.mjs` los copia del último Release de
+`pinolrent/pinolrent-app` a `src/data/descarga.ts`, y corre solo antes de cada
+build (`npm run sync:descarga` para hacerlo a mano).
 
 El logotipo sale del icono de la app (`pinolrent-app/src/assets/icon.png`): no se
 redibuja, se copia y se recorta con `rounded` igual que el icono.
