@@ -1,4 +1,8 @@
 ---
+// El APK vive en un GitHub Release del propio repo: Cloudflare Pages rechaza
+// archivos de más de 25 MiB y este pesa 94 MB.
+const apk = "https://github.com/pinolrent/pinolrent-landing/releases/download/v1.1.2/pinolrent-1.1.2.apk";
+
 const instrucciones = [
   "Descargas el archivo .apk en el teléfono.",
   "Aceptas el permiso de instalar apps de esa fuente. Android lo pide una sola vez.",
@@ -21,10 +25,10 @@ const instrucciones = [
         teléfono y listo.
       </p>
       <div class="mt-[1.9rem]">
-        <a class="boton boton--claro" href="#descargar">Descargar el APK</a>
+        <a class="boton boton--claro" href={apk}>Descargar el APK</a>
         <p class="mt-[0.85rem] text-[0.8125rem] text-[#a8b4c1]">
-          Versión 1.1.2, para Android. El enlace es un marcador en este
-          prototipo.
+          Versión 1.1.2, para Android. Pesa 94 MB: trae las librerías de todas
+          las arquitecturas para que corra en cualquier teléfono.
         </p>
       </div>
     </div>
