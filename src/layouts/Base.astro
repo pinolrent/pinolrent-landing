@@ -10,6 +10,11 @@ const {
   titulo = "PinolRent — Alquila el carro de tu cuadra",
   descripcion = "La app nicaragüense para alquilar el carro de un vecino o poner el tuyo a rentar por días. Gratis, para Android.",
 } = Astro.props;
+
+// URL absolutas: los scrapers de WhatsApp y Facebook ignoran las rutas relativas.
+const base = Astro.site ?? new URL("https://pinolrent-landing.pages.dev");
+const canonica = new URL(Astro.url.pathname, base).href;
+const imagen = new URL("/assets/carro-en-la-cuadra.jpg", base).href;
 ---
 
 <!doctype html>
@@ -20,10 +25,12 @@ const {
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content="#004D91" />
+    <link rel="canonical" href={canonica} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
-    <meta property="og:image" content="/assets/carro-en-la-cuadra.jpg" />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagen} />
     <meta property="og:locale" content="es_NI" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/assets/favicon.png" sizes="64x64" type="image/png" />
