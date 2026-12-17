@@ -4,8 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 
 // Estático: el build deja HTML plano en dist/, sin servidor.
 export default defineConfig({
-  // Dominio de Cloudflare Pages: lo usan las URL absolutas de og:image y el canonical.
-  site: 'https://pinolrent-landing.pages.dev',
+  // Dominio real del Pages que sirve esta página: de aquí salen el canonical y
+  // las URL absolutas de og:image que WhatsApp y Facebook exigen.
+  site: 'https://pinolrent-app.pages.dev',
   output: 'static',
   vite: {
     // El plugin de Tailwind 4 compila cierra sobre un tipo de Vite distinto al
