@@ -11,11 +11,14 @@ export type Descarga = {
 };
 
 export const descarga: Descarga = {
-  "version": "1.1.2",
-  "release": "https://github.com/pinolrent/pinolrent-app/releases/tag/v1.1.2",
+  "version": "1.2.0",
+  "release": "https://github.com/pinolrent/pinolrent-app/releases/tag/v1.2.0",
   "apk": {
-    "url": "https://github.com/pinolrent/pinolrent-app/releases/download/v1.1.2/pinolrent-1.1.2.apk",
-    "mb": 94
+    "url": "https://github.com/pinolrent/pinolrent-app/releases/download/v1.2.0/pinolrent-1.2.0.apk",
+    "mb": 53
   },
-  "ipa": null
+  "ipa": {
+    "url": "https://github.com/pinolrent/pinolrent-app/releases/download/v1.2.0/pinolrent-1.2.0.ipa",
+    "mb": 12
+  }
 };
