@@ -59,11 +59,20 @@ re-checked there before it changes on the page:
 | Price format `US$1.234,56` | `src/utils/currency.ts` |
 | Reservation states `pending → accepted → confirmed` | `pinolrent-app/AGENTS.md` |
 | Notifications are polled in-app; no push, no email | same file, "Notifications" |
-| Android only, no iOS build | `pinolrent-app/README.md` |
-| Version shown in the download block | `pinolrent-app/app.json` (`expo.version`) + `package.json` |
+| Android APK; iOS only as an unsigned `.ipa` (sign it with Sideloadly) | `pinolrent-app/README.md`, "Build" |
+| Version and file sizes in the download block | the last `pinolrent/pinolrent-app` Release, copied into `src/data/descarga.ts` by `scripts/sync-release.mjs` |
 
 If the app changes one of these, change the page in the same pass. A landing page that states a
 fee or a platform the app does not have is a bug, not copy.
+
+## The download block is generated
+
+`src/data/descarga.ts` is not hand-written: `scripts/sync-release.mjs` reads
+`https://api.github.com/repos/pinolrent/pinolrent-app/releases/latest` and rewrites it with the
+version, the apk url, the ipa url and both sizes. It runs as `prebuild`, so `npm run build` always
+publishes links that exist; without network or with a Release that has no apk it keeps the previous
+file and warns instead of failing. Never edit that file by hand — bump the app, publish the Release,
+rebuild the page.
 
 ## Design system
 
