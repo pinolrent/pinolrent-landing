@@ -5,9 +5,10 @@ import { descarga } from '../data/descarga'
 // scripts/sync-release.mjs reescribe src/data/descarga.ts antes de cada build
 // (Cloudflare Pages rechaza archivos de mas de 25 MiB, por eso el binario vive
 // en el Release y no en este repo).
-const instrucciones = [
-  "Descargas el archivo .apk en el teléfono.",
-  "Aceptas el permiso de instalar apps de esa fuente. Android lo pide una sola vez.",
+const pasos = [
+  "Eliges el archivo de tu teléfono: el .apk si es Android, el .ipa si es iPhone.",
+  "En Android aceptas el permiso de instalar apps de esa fuente. Android lo pide una sola vez.",
+  "En iPhone el archivo sale sin firmar: lo pasas por Sideloadly con tu cuenta de Apple antes de abrirlo.",
   "Te registras con tu correo. Si vas a rentar tu carro, agregas tu WhatsApp: por ahí te contactan.",
 ]
 ---
@@ -20,32 +21,34 @@ const instrucciones = [
       <h2
         class="max-w-[18ch] text-[clamp(1.8rem,1.3rem+2.1vw,2.7rem)] leading-[1.12] text-blanco"
       >
-        Descarga el APK y publica tu primer carro esta semana.
+        Descarga la app y publica tu primer carro esta semana.
       </h2>
-      <p class="mt-[1.1rem] max-w-[38ch] text-base text-[#b6c0ca]">
-        No hace falta cuenta de Play Store: bajas el archivo, lo abres en el
-        teléfono y listo.
+      <p class="mt-[1.1rem] max-w-[40ch] text-base text-[#b6c0ca]">
+        Android e iPhone. Sin Play Store ni App Store: bajas el archivo, lo
+        instalas en el teléfono y listo.
       </p>
-      <div class="mt-[1.9rem]">
-        <a class="boton boton--claro" href={descarga.apk.url}>Descargar el APK</a>
-        <p class="mt-[0.85rem] text-[0.8125rem] text-[#a8b4c1]">
-          Versión {descarga.version}, para Android. Pesa {descarga.apk.mb} MB.
-        </p>
+
+      <div class="mt-[1.9rem] grid gap-x-[1.5rem] gap-y-[1.5rem] sm:grid-cols-2">
+        <div>
+          <a class="boton boton--claro w-full" href={descarga.apk.url}>
+            Descargar el APK
+          </a>
+          <p class="mt-[0.7rem] text-[0.8125rem] leading-[1.5] text-[#a8b4c1]">
+            Android. Versión {descarga.version}, {descarga.apk.mb} MB. Se instala
+            sin pasar por Play.
+          </p>
+        </div>
         {
           descarga.ipa && (
-            <p class="mt-[1.5rem] border-t border-noche-linea pt-[1.35rem] text-[0.9375rem] leading-[1.6] text-[#b6c0ca]">
-              <a
-                class="font-medium text-blanco underline decoration-[#4a5561] underline-offset-4 transition-colors duration-150 ease-out hover:decoration-blanco"
-                href={descarga.ipa.url}
-              >
-                Descargar el .ipa de iPhone
+            <div>
+              <a class="boton boton--linea w-full" href={descarga.ipa.url}>
+                Descargar el .ipa
               </a>
-              <span class="mt-[0.35rem] block text-[0.8125rem] text-[#a8b4c1]">
-                Versión {descarga.version}, {descarga.ipa.mb} MB. Sale sin firmar:
-                se instala con Sideloadly y una cuenta de Apple. No está en el App
-                Store.
-              </span>
-            </p>
+              <p class="mt-[0.7rem] text-[0.8125rem] leading-[1.5] text-[#a8b4c1]">
+                iPhone. Versión {descarga.version}, {descarga.ipa.mb} MB. Sale sin
+                firmar: antes hay que pasarlo por Sideloadly.
+              </p>
+            </div>
           )
         }
       </div>
@@ -53,7 +56,7 @@ const instrucciones = [
 
     <ol class="mt-[0.2rem] grid list-none p-0">
       {
-        instrucciones.map((texto, i) => (
+        pasos.map((texto, i) => (
           <li class="grid grid-cols-[1.35rem_1fr] gap-[0.85rem] border-t border-noche-linea py-[0.95rem] text-[0.9375rem] leading-[1.6] text-[#b6c0ca] last:border-b">
             <span class="font-numeros text-[0.875rem] font-medium text-noche-apagado tabular-nums">
               {i + 1}

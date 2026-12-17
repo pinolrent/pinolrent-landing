@@ -107,6 +107,19 @@
     }
   }
 
+  /* Segunda descarga en la banda oscura: mismo peso, sin el blanco pleno. */
+  .boton--linea {
+    @apply border-[#4a5561] bg-transparent text-blanco;
+    min-height: 3.1rem;
+    padding-inline: 1.6rem;
+  }
+
+  @media (hover: hover) {
+    .boton--linea:hover {
+      @apply border-[#6b7885] bg-[#1a222a];
+    }
+  }
+
   .enlace {
     @apply border-b border-[#cfd6dd] pb-px text-base font-medium text-cuerpo no-underline
       transition-colors duration-150 ease-out;

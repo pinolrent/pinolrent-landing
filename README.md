@@ -2,7 +2,8 @@
 
 Landing page de **PinolRent**, la app de alquiler de carros entre particulares
 (`../pinolrent-app`, API en `../pinolrent-api`). Explica cómo funciona la reserva
-en dos pasos, quién revisa el pago y de dónde se baja el APK de Android.
+en dos pasos, quién revisa el pago y de dónde se baja la app (APK de Android
+e `.ipa` de iPhone).
 
 Hecha con **Astro 5 + Tailwind 4**, salida estática: el build deja HTML plano en
 `dist/`, sin servidor ni base de datos.
